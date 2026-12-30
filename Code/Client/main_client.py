@@ -9,7 +9,7 @@ try:
 
     while True:
         tin = input("\rBạn: ")
-        if tin == "exit":
+        if tin.strip().lower() == "exit":
             break
         if tin != "":
             network_client.gui(tin)

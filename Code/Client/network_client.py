@@ -12,18 +12,22 @@ def ket_noi(ip, port, khi_nhan):
     t.start()
 
 def nhan(khi_nhan):
+    dem = b""
     try:
         while True:
             data = client.recv(1024)
             if not data:
                 break
-            khi_nhan(data.decode("utf-8"))
+            dem += data
+            while b"\n" in dem:
+                dong, dem = dem.split(b"\n", 1)
+                khi_nhan(dong.decode("utf-8"))
     except OSError:
         pass
     print("Đã ngắt kết nối")
 
 def gui(tin):
-    client.sendall(tin.encode("utf-8"))
+    client.sendall((tin + "\n").encode("utf-8"))
 
 def ngat_ket_noi():
     client.shutdown(socket.SHUT_RDWR)
